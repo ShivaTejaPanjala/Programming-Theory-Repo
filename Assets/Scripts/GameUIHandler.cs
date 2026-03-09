@@ -30,10 +30,17 @@ public class GameUIHandler : MonoBehaviour
     private bool waitingForRestart = false;
     private bool gameOver = false;
 
+    private Vector3 playerStartPosition;
+    private Quaternion playerStartRotation;
+
     void Start()
     {
         if (player != null)
+        {
             startZ = player.position.z;
+            playerStartPosition = player.position;
+            playerStartRotation = player.rotation;
+        }
 
         gameOverPanel.SetActive(false);
         tryAgainText.gameObject.SetActive(false);
@@ -107,6 +114,7 @@ public class GameUIHandler : MonoBehaviour
         if (playerLives > 0)
         {
             tryAgainText.gameObject.SetActive(true);
+
             if (tryAgainMusic != null)
                 tryAgainMusic.Play();
 
@@ -140,6 +148,18 @@ public class GameUIHandler : MonoBehaviour
             hudMusic.Play();
 
         waitingForRestart = false;
+
+        player.position = playerStartPosition;
+        player.rotation = playerStartRotation;
+
+        Rigidbody rb = player.GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+
+        startZ = player.position.z;
 
         Time.timeScale = 1f;
 
