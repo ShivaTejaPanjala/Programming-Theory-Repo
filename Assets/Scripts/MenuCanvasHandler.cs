@@ -43,7 +43,7 @@ public class MenuCanvasHandler : MonoBehaviour
         {
             profile = new PlayerProfile();
             profile.playerName = name;
-            profile.bestScore = 0;
+            profile.bestScore = 0f;
             profileData.profiles.Add(profile);
             SaveProfilesFile();
         }
@@ -63,12 +63,18 @@ public class MenuCanvasHandler : MonoBehaviour
         string name = playerNameInput.text;
 
         if (string.IsNullOrEmpty(name))
-            return;
+            name = "Driver";
 
         PlayerProfile profile = profileData.profiles.Find(p => p.playerName == name);
 
         if (profile == null)
-            return;
+        {
+            profile = new PlayerProfile();
+            profile.playerName = name;
+            profile.bestScore = 0f;
+            profileData.profiles.Add(profile);
+            SaveProfilesFile();
+        }
 
         PlayerPrefs.SetString("PLAYER_NAME", profile.playerName);
         PlayerPrefs.SetFloat("BEST_DISTANCE", profile.bestScore);
