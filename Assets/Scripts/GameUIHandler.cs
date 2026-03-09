@@ -139,34 +139,36 @@ public class GameUIHandler : MonoBehaviour
     }
 
     public void ResumeGame()
+{
+    tryAgainText.gameObject.SetActive(false);
+
+    StopAllMusic();
+
+    if (hudMusic != null)
+        hudMusic.Play();
+
+    waitingForRestart = false;
+
+    player.position = playerStartPosition;
+    player.rotation = playerStartRotation;
+
+    Rigidbody rb = player.GetComponent<Rigidbody>();
+    if (rb != null)
     {
-        tryAgainText.gameObject.SetActive(false);
-
-        StopAllMusic();
-
-        if (hudMusic != null)
-            hudMusic.Play();
-
-        waitingForRestart = false;
-
-        player.position = playerStartPosition;
-        player.rotation = playerStartRotation;
-
-        Rigidbody rb = player.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-        }
-
-        startZ = player.position.z;
-
-        Time.timeScale = 1f;
-
-        PlayerController pc = player.GetComponent<PlayerController>();
-        if (pc != null)
-            pc.ResumeDriving();
+        rb.velocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
     }
+
+    PlayerController pc = player.GetComponent<PlayerController>();
+    if (pc != null)
+    {
+        pc.ResumeDriving();
+    }
+
+    startZ = playerStartPosition.z;
+
+    Time.timeScale = 1f;
+}
 
     public void ShowGameOver()
     {
